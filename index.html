@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>H.O.T Store — Imported Goods &amp; Everyday Essentials</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="top-banner">
+    <span>Imported products &bull; Paystack &amp; Flutterwave ready &bull; Fast local &amp; nationwide delivery</span>
+  </div>
+
+  <!-- Header -->
+  <header class="navbar">
+    <a href="#top" class="brand">H.O.T <span>Store</span></a>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation">&#9776;</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#top">Home</a>
+      <a href="#shop">Catalogue</a>
+      <a href="#admin">Admin Panel</a>
+    </nav>
+
+    <button class="bag-btn" id="openBagBtn">
+      Cart <span class="bag-badge" id="bagCount">0</span>
+    </button>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero">
+    <div class="hero-content anim-enter">
+      <span class="badge">Imported Goods &bull; Mobile-First Store</span>
+      <h1>Quality Imported Products, Delivered Straight to You</h1>
+      <p>
+        Browse curated imported items across categories, view full product details, choose your
+        shipping option, and check out smoothly.
+      </p>
+      <div class="hero-cta">
+        <a href="#shop" class="btn btn-primary">Shop Catalogue</a>
+        <a href="#admin" class="btn btn-outline">Manage Inventory</a>
+      </div>
+    </div>
+
+    <div class="hero-card anim-float">
+      <img
+        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80"
+        alt="Featured imported product showcase"
+      />
+      <div class="hero-card-caption">
+        <strong>Verified Imports</strong>
+        <span>Ready for instant cart &amp; checkout</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalogue -->
+  <section id="shop" class="section container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Product Catalogue</span>
+      <h2>Explore Categories</h2>
+      <p>Filter by category, click any item for full details, or add straight to your cart.</p>
+    </div>
+
+    <div class="toolbar reveal">
+      <div class="category-tabs" id="categoryTabs">
+        <button class="tab-btn active" data-category="All">All</button>
+        <button class="tab-btn" data-category="Electronics & Gadgets">Electronics &amp; Gadgets</button>
+        <button class="tab-btn" data-category="Home & Kitchen">Home &amp; Kitchen</button>
+        <button class="tab-btn" data-category="Fashion & Accessories">Fashion &amp; Accessories</button>
+      </div>
+      <input type="search" id="searchInput" class="search-box" placeholder="Search products..." />
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <!-- Staff Admin Panel (Products + Orders) -->
+  <section id="admin" class="section admin-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Staff &amp; Store Management</span>
+        <h2>Admin Panel — Add/Edit Products &amp; View Orders</h2>
+        <p>Changes save automatically in your browser so non-technical staff can test adding items and viewing orders.</p>
+      </div>
+
+      <div class="admin-grid reveal">
+        <!-- Add / Edit Product Form -->
+        <div class="panel">
+          <h3 id="formTitle">Add New Product</h3>
+          <form id="productForm">
+            <input type="hidden" id="editProductId" />
+
+            <div class="field">
+              <label for="prodName">Product Name</label>
+              <input type="text" id="prodName" placeholder="e.g., Wireless Noise-Canceling Headphones" required />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="prodCategory">Category</label>
+                <select id="prodCategory" required>
+                  <option value="Electronics & Gadgets">Electronics &amp; Gadgets</option>
+                  <option value="Home & Kitchen">Home &amp; Kitchen</option>
+                  <option value="Fashion & Accessories">Fashion &amp; Accessories</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="prodPrice">Price (NGN)</label>
+                <input type="number" id="prodPrice" min="100" step="50" placeholder="25000" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="prodImage">Image URL</label>
+              <input
+                type="url"
+                id="prodImage"
+                placeholder="https://images.unsplash.com/..."
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="prodDesc">Product Description</label>
+              <textarea id="prodDesc" rows="3" placeholder="Key specs, origin, warranty, or usage notes..." required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="saveProdBtn">Save Product</button>
+              <button type="button" class="btn btn-outline" id="cancelEditBtn" style="display:none;">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Orders & Inventory Summary -->
+        <div class="panel">
+          <h3>Recent Customer Orders</h3>
+          <div id="ordersList" class="orders-list">
+            <p class="muted">No orders placed yet. Complete a checkout to see an order here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="detailModalBackdrop"></div>
+  <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <button class="modal-close" id="closeDetailBtn" aria-label="Close details">&times;</button>
+    <div class="modal-body" id="detailModalBody"></div>
+  </div>
+
+  <!-- Shopping Cart & Checkout Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="drawer-header">
+      <h3>Shopping Cart</h3>
+      <button class="icon-close" id="closeCartBtn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="drawer-content">
+      <ul class="cart-items" id="cartItemsList"></ul>
+
+      <div class="checkout-box" id="checkoutSection">
+        <h4>Shipping &amp; Checkout</h4>
+
+        <div class="field">
+          <label for="shippingMethod">Shipping Option</label>
+          <select id="shippingMethod">
+            <option value="Standard Delivery|2500">Standard Delivery — &#8358;2,500</option>
+            <option value="Express Dispatch|5000">Express Dispatch — &#8358;5,000</option>
+            <option value="Store Pickup|0">Store Pickup — Free (&#8358;0)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="custFullName">Full Name</label>
+          <input type="text" id="custFullName" placeholder="Customer full name" required />
+        </div>
+
+        <div class="field">
+          <label for="custPhone">Phone / Email</label>
+          <input type="text" id="custPhone" placeholder="0800 000 0000 or name@email.com" required />
+        </div>
+
+        <div class="field">
+          <label for="custAddress">Delivery Address</label>
+          <textarea id="custAddress" rows="2" placeholder="Street, city, state / landmark" required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="paymentGateway">Payment Gateway</label>
+          <select id="paymentGateway">
+            <option value="Paystack">Paystack (Card / Transfer / USSD)</option>
+            <option value="Flutterwave">Flutterwave (Card / Bank / Mobile Money)</option>
+          </select>
+        </div>
+
+        <div class="totals">
+          <div><span>Subtotal:</span><strong id="subtotalText">&#8358;0</strong></div>
+          <div><span>Shipping:</span><strong id="shippingText">&#8358;2,500</strong></div>
+          <div class="grand-total"><span>Total:</span><strong id="totalText">&#8358;2,500</strong></div>
+        </div>
+
+        <button type="button" class="btn btn-primary full-width" id="completeOrderBtn">
+          Pay &amp; Place Order
+        </button>
+
+        <button type="button" class="btn btn-whatsapp full-width" id="whatsappCheckoutBtn" style="margin-top: 8px;">
+          Send Order via WhatsApp
+        </button>
+      </div>
+
+      <!-- Order Confirmation Receipt -->
+      <div class="confirmation-card" id="orderConfirmation" style="display:none;"></div>
+    </div>
+  </aside>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/2349014551954?text=Hello%20H.O.T%20Store!%20I%20would%20like%20to%20make%20an%20inquiry."
+    class="wa-float"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Chat on WhatsApp
+  </a>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-flex">
+      <p><strong>H.O.T Store</strong> &mdash; Responsive E-Commerce Starter</p>
+      <p>&copy; <span id="yearSpan">2026</span> H.O.T Store. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
